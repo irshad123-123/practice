@@ -1,0 +1,43 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-2">
+            <div class="form-group">
+                <input class="form-control" placeholder="Search Players" [(ngModel)]="searchText">
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="form-group">
+                <select [(ngModel)]="searchSel" class="form-control">
+                    <option value="country">Country</option>
+                    <option value="name">Name</option>
+                    <option value="role">Role</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="table-responsive">
+                <table class="table table-bordered mt-3">
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Country</th>
+                        <th>Role</th>
+                        <th>Age</th>
+                        <th>Runs</th>
+                    </tr>
+
+                    <tr *ngFor="let cri of crickArr | filter: searchText : searchSel">
+                        <td>{{cri.id}}</td>
+                        <td>{{cri.name}}</td>
+                        <td>{{cri.country}}</td>
+                        <td>{{cri.role}}</td>
+                        <td>{{cri.age}}</td>
+                        <td>{{cri.runs}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

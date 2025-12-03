@@ -7,7 +7,14 @@ import { ToggleDirective } from './shared/directive/toggle.directive';
 import { GetConfirmComponent } from './shared/component/get-confirm/get-confirm.component';
 import { PipeComponent } from './shared/component/pipe/pipe.component';
 import { SummaryPipes } from './shared/pipes/summary.pipes';
-
+import { JsonApiComponent } from './shared/component/json-api/json-api.component';
+import {HttpClientModule} from '@angular/common/http';
+import { AsyncPipe } from './shared/pipes/async.pipe';
+import { FilterTableComponent } from './shared/component/filter-table/filter-table.component';
+import { FilterPipe } from './shared/pipes/filter.pipe'
+import { FormsModule } from '@angular/forms';
+import { FilterHeroTableComponent } from './shared/component/filter-hero-table/filter-hero-table.component';
+import { FilterHeroPipe } from './shared/pipes/filter-hero.pipe';
 @NgModule({
   declarations: [
     AppComponent,
@@ -15,10 +22,18 @@ import { SummaryPipes } from './shared/pipes/summary.pipes';
     ToggleDirective,
     GetConfirmComponent,
     PipeComponent,
-    SummaryPipes
+    SummaryPipes,
+    JsonApiComponent,
+    AsyncPipe,
+    FilterTableComponent,
+    FilterPipe,
+    FilterHeroTableComponent,
+    FilterHeroPipe
   ],
   imports: [
-    BrowserModule
+    BrowserModule,
+    HttpClientModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

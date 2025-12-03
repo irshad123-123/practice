@@ -1,0 +1,46 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-2">
+            <div class="form-group">
+                <input [(ngModel)]="searchHero" class="form-control" placeholder="Select Heros">
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="form-group">
+                <select [(ngModel)]="selectHero" class="form-control">
+                    <option value="name">Name</option>
+                    <option value="nickName">nickName</option>
+                    <option value="popularMovie">Popular Movie</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>nickName</th>
+                            <th>Age</th>
+                            <th>debutYear</th>
+                            <th>Popular Movie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let bolly of bollywoodHeroes | filterHero : searchHero : selectHero">
+                            <td>{{bolly.id}}</td>
+                            <td>{{bolly.name}}</td>
+                            <td>{{bolly.nickName}}</td>
+                            <td>{{bolly.age}}</td>
+                            <td>{{bolly.debutYear}}</td>
+                            <td>{{bolly.popularMovie}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
